@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>Sassland - SaaS Solutions</title>
+    <style>
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+        
+        /* SHADOW CLASSES - AB PROPERLY WORK KARENGE */
+        .shadow-custom {
+            box-shadow: 0 10px 25px rgba(255, 255, 255, 0.1) !important;
+        }
+        
+        .shadow-custom-lg {
+            box-shadow: 0 15px 35px rgba(255, 255, 255, 0.15) !important;
+        }
+        
+        .shadow-orange {
+            box-shadow: 0 5px 15px rgba(247, 138, 16, 0.4) !important;
+        }
+        
+        .shadow-orange-lg {
+            box-shadow: 0 10px 25px rgba(247, 138, 16, 0.6) !important;
+        }
+        
+        .shadow-dark {
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.8) !important;
+        }
+        
+        /* ANIMATION CLASSES */
+        .animate-fadeInUp {
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        .animate-fadeInLeft {
+            animation: fadeInLeft 1s ease-out;
+        }
+        
+        .animate-fadeInRight {
+            animation: fadeInRight 1s ease-out;
+        }
+        
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .animate-pulse-slow {
+            animation: pulse 3s ease-in-out infinite;
+        }
+        
+        .transition-all {
+            transition: all 0.3s ease;
+        }
+        
+        .sticky-nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            background-color: rgba(0, 0, 0, 0.8);
+        }
+        
+        /* TEXT SHADOW FOR BETTER VISIBILITY */
+        .text-shadow {
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .text-shadow-lg {
+            text-shadow: 4px 4px 8px rgba(0, 0, 0, 0.7);
+        }
+    </style>
+</head>
+<body class="bg-black">
+    <!-- navbar -->
+    <header class="text-white body-font sticky-nav transition-all duration-300 shadow-dark" id="navbar">
+        <div class="container mx-auto flex flex-wrap p-5 flex-col md:flex-row items-center">
+            <a class="flex title-font font-medium items-center text-gray-900 mb-4 md:mb-0 animate-fadeInLeft">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="w-10 h-10 text-white p-2 bg-yellow-500 rounded-full animate-pulse-slow shadow-orange" viewBox="0 0 24 24">
+                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
+                </svg>
+                <span class="ml-3 text-2xl text-[#f78a10] text-shadow">Sassland</span>
+            </a>
+            <nav class="md:ml-auto md:mr-auto flex flex-wrap items-center text-base justify-center animate-fadeInUp">
+                <a class="mr-5 hover:text-white text-[#f78a10] transition-all duration-300 hover:shadow-orange px-3 py-1 rounded">Home</a>
+                <a href="#roadmap" class="mr-5 hover:text-[#f78a10] transition-all duration-300 px-3 py-1 rounded hover:bg-gray-800">Roadmap</a>
+                <a href="#pricing" class="mr-5 hover:text-[#f78a10] transition-all duration-300 px-3 py-1 rounded hover:bg-gray-800">Pricing</a>
+                <a href="#testimonial" class="mr-5 hover:text-[#f78a10] transition-all duration-300 px-3 py-1 rounded hover:bg-gray-800">Testimonial</a>
+                <a class="mr-5 hover:text-[#f78a10] transition-all duration-300 px-3 py-1 rounded hover:bg-gray-800">Contact</a>
+                <a class="mr-5 hover:text-white text-[#f78a10] transition-all duration-300 hover:shadow-orange px-3 py-1 rounded">Blog</a>
+            </nav>
+        </div>
+    </header>
+    
+    <!-- hero -->
+    <section class="text-gray-600 body-font overflow-hidden">
+        <div class="container mx-auto flex px-5 py-15 items-center justify-center flex-col">
+            <h3 class="text-orange-500 border-1 rounded-[24px] m-3 p-3 mb-4 shadow-orange-lg animate-fadeInUp bg-black">Introducing Sassland 4.0</h3> 
+            
+            <div class="text-center lg:w-2/3 w-full animate-fadeInUp">
+                <h1 class="title-font sm:text-6xl text-3xl mb-4 font-extrabold text-white text-shadow-lg">
+                    Transform your business 
+                    <br> with your <span class="text-orange-500 text-shadow">Saas Solution</span>
+                </h1>
+                <br>
+                <p class="mb-8 leading-relaxed text-white text-xl text-center text-shadow">
+                    Streamline your operations, boost productivity, and enhance customer <br>
+                    satisfaction with our cutting-edge SaaS platform. Experience seamless <br> integration and unparalleled support.
+                </p>
+                <div class="flex justify-center">
+                    <button class="inline-flex text-white bg-orange-500 border-0 py-2 px-6 focus:outline-none hover:bg-orange-800 rounded-[24px] text-md font-medium transition-all duration-300 shadow-orange hover:shadow-orange-lg hover:scale-105">Get started Free --></button>
+                    <button class="ml-4 inline-flex text-orange-500 border-1 border-orange-500 py-2 px-6 focus:outline-none hover:bg-orange-500 hover:text-white rounded-[20px] text-lg transition-all duration-300 shadow-orange hover:shadow-orange-lg hover:scale-105">Book Demo</button>
+                </div>
+                <br>
+                <div class="flex justify-center ml-5 mt-2 animate-float">
+                    <img src="./images/photo-1534528741775-53994a69daeb.jpg" alt="client logos" class="mb-4 h-9 rounded-full shadow-custom transition-all duration-300 hover:scale-110 mx-2">
+                    <img src="./images/photo-1506794778202-cad84cf45f1d.jpg" alt="client logos" class="mb-4 h-9 rounded-full shadow-custom transition-all duration-300 hover:scale-110 mx-2">
+                    <img src="./images/photo-1507003211169-0a1dd7228f2d.jpg" alt="client logos" class="mb-4 h-9 rounded-full shadow-custom transition-all duration-300 hover:scale-110 mx-2">
+                    <p class="text-white ml-5 mt-2 mb-15 text-shadow"><span class="text-orange-500">500+</span> businesses already using our platform</p>
+                </div>
+            </div>
+            
+            <div class="relative lg:w-4/6 md:w-3/6 w-5/6 mb-10 mt-4 animate-fadeInUp">
+                <img 
+                    class="w-full object-cover object-center rounded-[24px] border-3 p-2 shadow-custom-lg transition-all duration-500 hover:shadow-orange-lg hover:scale-[1.02]" 
+                    src="./images/photo-1555774698-0b77e0d5fac6.jpg"
+                    alt="hero"
+                >
+                <p class="absolute bottom-6 left-4 text-white bg-orange-500 rounded-[24px] px-4 py-1 lg:text-sm sm:text-sm md:text-base shadow-orange animate-pulse-slow">
+                    Modern Dashboard Interface
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- roadmap -->
+    <section class="text-gray-600 body-font" id="roadmap">
+        <div class="container px-5 py-24 mx-auto">
+            <div class="flex flex-col text-center w-full mb-20">
+                <h1 class="text-4xl text-white title-font mb-3 font-bold text-shadow-lg animate-fadeInUp">Powerful <span class="text-orange-500">Features</span> to Boost Your Business</h1>
+                <p class="sm:text-xl lg:text-base text-center font-medium title-font text-white animate-fadeInUp text-shadow">
+                    Our comprehensive suite of tools will help you streamline operations and achieve your business goals <br> more efficiently
+                </p>
+            </div>
+            <div class="flex flex-wrap -m-4">
+                <div class="p-4 md:w-1/3 animate-fadeInLeft">
+                    <div class="flex rounded-lg h-full bg-[#111111] p-8 flex-col shadow-custom-lg transition-all duration-300 hover:shadow-orange-lg hover:scale-105 border border-gray-800">
+                        <div class="flex items-center mb-3">
+                            <div class="w-10 h-10 mr-3 inline-flex items-center justify-center rounded-full bg-[#372a20] flex-shrink-0 animate-pulse-slow shadow-orange">
+                                <svg class="w-6 h-6 text-orange-500 dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                                    <path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="m21 21-3.5-3.5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z"/>
+                                </svg>
+                            </div>
+                            <h2 class="text-white text-lg title-font font-medium text-shadow">Shooting Stars</h2>
+                        </div>
+                        <div class="flex-grow">
+                            <p class="leading-relaxed text-base text-gray-400">Blue bottle crucifix vinyl post-ironic four dollar toast vegan taxidermy. Gastropub indxgo juice poutine.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="p-4 md:w-1/3 animate-fadeInUp">
+                    <div class="flex rounded-lg h-full bg-[#111111] p-8 flex-col shadow-custom-lg transition-all duration-300 hover:shadow-orange-lg hover:scale-105 border border-gray-800">
+                        <div class="flex items-center mb-3">
+                            <div class="w-10 h-10 mr-3 inline-flex items-center justify-center rounded-full bg-[#372a20] text-white flex-shrink-0 animate-pulse-slow shadow-orange">
+                                <svg class="w-6 h-6 text-orange-500 dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M10.83 5a3.001 3.001 0 0 0-5.66 0H4a1 1 0 1 0 0 2h1.17a3.001 3.001 0 0 0 5.66 0H20a1 1 0 1 0 0-2h-9.17ZM4 11h9.17a3.001 3.001 0 0 1 5.66 0H20a1 1 0 1 1 0 2h-1.17a3.001 3.001 0 0 1-5.66 0H4a1 1 0 1 1 0-2Zm1.17 6H4a1 1 0 1 0 0 2h1.17a3.001 3.001 0 0 0 5.66 0H20a1 1 0 1 0 0-2h-9.17a3.001 3.001 0 0 0-5.66 0Z"/>
+                                </svg>
+                            </div>
+                            <h2 class="text-white text-lg title-font font-medium text-shadow">The Catalyzer</h2>
+                        </div>
+                        <div class="flex-grow">
+                            <p class="leading-relaxed text-base text-gray-400">Blue bottle crucifix vinyl post-ironic four dollar toast vegan taxidermy. Gastropub indxgo juice poutine.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="p-4 md:w-1/3 animate-fadeInRight">
+                    <div class="flex rounded-lg h-full bg-[#111111] p-8 flex-col shadow-custom-lg transition-all duration-300 hover:shadow-orange-lg hover:scale-105 border border-gray-800">
+                        <div class="flex items-center mb-3">
+                            <div class="w-10 h-10 mr-3 inline-flex items-center justify-center rounded-full bg-[#372a20] text-white flex-shrink-0 animate-pulse-slow shadow-orange">
+                                <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="w-5 h-5 text-orange-500" viewBox="0 0 24 24">
+                                    <circle cx="6" cy="6" r="3"></circle>
+                                    <circle cx="6" cy="18" r="3"></circle>
+                                    <path d="M20 4L8.12 15.88M14.47 14.48L20 20M8.12 8.12L12 12"></path>
+                                </svg>
+                            </div>
+                            <h2 class="text-white text-lg title-font font-medium text-shadow">Neptune</h2>
+                        </div>
+                        <div class="flex-grow">
+                            <p class="leading-relaxed text-base text-gray-400">Blue bottle crucifix vinyl post-ironic four dollar toast vegan taxidermy. Gastropub indxgo juice poutine.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- pricing -->
+    <section class="text-gray-600 body-font overflow-hidden" id="pricing">
+        <div class="container px-5 py-24 mx-auto">
+            <div class="flex flex-col text-center w-full mb-20">
+                <h1 class="sm:text-4xl text-3xl font-extrabold title-font mb-2 text-white text-shadow-lg animate-fadeInUp">
+                    Simple <span class="text-orange-500">Transparent</span> Pricing
+                </h1>
+                <p class="lg:w-2/3 mx-auto leading-relaxed text-base text-gray-300 animate-fadeInUp text-shadow">Choose the plan that fits your business needs. No hidden fees, no surprises.</p>
+                <div class="flex mx-auto border-2 border-orange-500 rounded overflow-hidden mt-6 animate-fadeInUp shadow-orange">
+                    <button class="py-1 px-4 bg-orange-500 text-white focus:outline-none transition-all duration-300">Monthly</button>
+                    <button class="py-1 px-4 focus:outline-none transition-all duration-300 hover:bg-orange-500 hover:text-white">Annually</button>
+                </div>
+            </div>
+            <div class="flex flex-wrap -m-4">
+                <div class="p-4 xl:w-1/3 md:w-1/2 w-full animate-fadeInLeft">
+                    <div class="h-full p-6 rounded-[24px] border-2 border-gray-300 flex flex-col relative overflow-hidden shadow-custom-lg transition-all duration-300 hover:shadow-orange-lg hover:scale-105 bg-black">
+                        <h2 class="text-sm tracking-widest title-font mb-1 font-medium text-white text-shadow">START</h2>
+                        <h1 class="text-3xl text-orange-500 pb-4 mb-4 border-b border-gray-200 leading-none text-shadow">$15 /month</h1>
+                        <p class="flex items-center text-white mb-2 text-shadow">
+                            <span class="w-4 h-4 mr-2 inline-flex items-center justify-center text-white rounded-full flex-shrink-0">
+                                <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" class="w-6 h-6 text-orange-500" viewBox="0 0 24 24">
+                                    <path d="M20 6L9 17l-5-5"></path>
+                                </svg>
+                            </span>2 team members
+                        </p>
+                        <p class="flex items-center text-white mb-2 text-shadow">
+                            <span class="w-4 h-4 mr-2 inline-flex items-center justify-center text-white rounded-full flex-shrink-0">
+                                <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" class="w-6 h-6 text-orange-500" viewBox="0 0 24 24">
+                                    <path d="M20 6L9 17l-5-5"></path>
+                                </svg>
+                            </span>20GB cloud storage
+                        </p>
+                        <p class="flex items-center text-white mb-2 text-shadow">
+                            <span class="w-4 h-4 mr-2 inline-flex items-center justify-center text-white rounded-full flex-shrink-0">
+                                <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" class="w-6 h-6 text-orange-500" viewBox="0 0 24 24">
+                                    <path d="M20 6L9 17l-5-5"></path>
+                                </svg>
+                            </span>Basic analytics
+                        </p>
+                        <p class="flex items-center text-white mb-2 text-shadow">
+                            <span class="w-4 h-4 mr-2 inline-flex items-center justify-center text-white rounded-full flex-shrink-0">
+                                <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" class="w-6 h-6 text-orange-500" viewBox="0 0 24 24">
+                                    <path d="M20 6L9 17l-5-5"></path>
+                                </svg>
+                            </span>Email support
+                        </p>
+                        <p class="flex items-center text-white mb-2 text-shadow">
+                            <span class="w-4 h-4 mr-2 inline-flex items-center justify-center text-white rounded-full flex-shrink-0">
+                                <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" class="w-6 h-6 text-orange-500" viewBox="0 0 24 24">
+                                    <path d="M20 6L9 17l-5-5"></path>
+                                </svg>
+                            </span>1 project
+                        </p>
+                        <button class="flex items-center mt-6 text-white border-1 border-orange-500 py-2 px-24 w-full focus:outline-none hover:bg-orange-500 rounded-[24px] transition-all duration-300 shadow-orange hover:shadow-orange-lg">Start with Starter
+                            <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="w-4 h-4 ml-auto" viewBox="0 0 24 24">
+                                <path d="M5 12h14M12 5l7 7-7 7"></path>
+                            </svg>
+                        </button>
+                        <p class="text-xs text-gray-500 mt-3">Literally you probably haven't heard of them jean shorts.</p>
+                    </div>
+                </div>
+
+                <div class="p-4 xl:w-1/3 md:w-1/2 w-full animate-fadeInUp">
+                    <div class="h-full p-6 border-2 border-orange-500 flex flex-col relative overflow-hidden rounded-[24px] shadow-custom-lg transition-all duration-300 hover:shadow-orange-lg hover:scale-105 bg-black">
+                        <span class="bg-orange-500 text-white px-3 py-1 tracking-widest text-xs absolute right-0 top-0 rounded-bl animate-pulse-slow shadow-orange">POPULAR</span>
+                        <h2 class="text-sm tracking-widest title-font mb-1 font-medium text-white text-shadow">PRO</h2>
+                        <h1 class="text-5xl text-orange-500 leading-none flex items-center pb-4 mb-4 border-b border-gray-200 text-shadow">
+                            <span>$38</span>
+                            <span class="text-lg ml-1 font-normal text-gray-500">/month</span>
+                        </h1>
+                        <p class="flex items-center text-white mb-2 text-shadow">
+                            <span class="w-4 h-4 mr-2 inline-flex items-center justify-center text-white rounded-full flex-shrink-0">
+                                <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" class="w-6 h-6 text-orange-500" viewBox="0 0 24 24">
+                                    <path d="M20 6L9 17l-5-5"></path>
+                                </svg>
+                            </span>10 team members
+                        </p>
+                        <p class="flex items-center text-white mb-2 text-shadow">
+                            <span class="w-4 h-4 mr-2 inline-flex items-center justify-center text-white rounded-full flex-shrink-0">
+                                <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" class="w-6 h-6 text-orange-500" viewBox="0 0 24 24">
+                                    <path d="M20 6L9 17l-5-5"></path>
+                                </svg>
+                            </span>Tumeric plaid portland
+                        </p>
+                        <p class="flex items-center text-white mb-2 text-shadow">
+                            <span class="w-4 h-4 mr-2 inline-flex items-center justify-center text-white rounded-full flex-shrink-0">
+                                <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" class="w-6 h-6 text-orange-500" viewBox="0 0 24 24">
+                                    <path d="M20 6L9 17l-5-5"></path>
+                                </svg>
+                            </span>Hexagon neutra unicorn
+                        </p>
+                        <p class="flex items-center text-white mb-4 text-shadow">
+                            <span class="w-4 h-4 mr-2 inline-flex items-center justify-center text-white rounded-full flex-shrink-0">
+                                <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" class="w-6 h-6 text-orange-500" viewBox="0 0 24 24">
+                                    <path d="M20 6L9 17l-5-5"></path>
+                                </svg>
+                            </span>Mixtape chillwave tumeric
+                        </p>
+                        <button class="flex items-center mt-7 text-white bg-orange-500 border-0 py-2 px-34 w-full focus:outline-none hover:bg-orange-900 rounded-[24px] transition-all duration-300 shadow-orange hover:shadow-orange-lg">Button
+                            <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="w-4 h-4 ml-auto" viewBox="0 0 24 24">
+                                <path d="M5 12h14M12 5l7 7-7 7"></path>
+                            </svg>
+                        </button>
+                        <p class="text-xs text-gray-500 mt-3">Literally you probably haven't heard of them jean shorts.</p>
+                    </div>
+                </div>
+                <div class="p-4 xl:w-1/3 md:w-1/2 w-full animate-fadeInRight">
+                    <div class="h-full p-6 rounded-[24px] border-2 border-white flex flex-col relative overflow-hidden shadow-custom-lg transition-all duration-300 hover:shadow-orange-lg hover:scale-105 bg-[#111111]">
+                        <h2 class="text-sm tracking-widest title-font mb-1 font-medium text-white text-shadow">BUSINESS</h2>
+                        <h1 class="text-5xl text-orange-500 leading-none flex items-center pb-4 mb-4 border-b border-gray-200 text-shadow">
+                            <span>$56</span>
+                            <span class="text-lg ml-1 font-normal text-gray-500">/month</span>
+                        </h1>
+                        <p class="flex items-center text-white mb-2 text-shadow">
+                            <span class="w-4 h-4 mr-2 inline-flex items-center justify-center text-white rounded-full flex-shrink-0">
+                                <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" class="w-6 h-6 text-orange-500" viewBox="0 0 24 24">
+                                    <path d="M20 6L9 17l-5-5"></path>
+                                </svg>
+                            </span>Vexillologist pitchfork
+                        </p>
+                        <p class="flex items-center text-white mb-2 text-shadow">
+                            <span class="w-4 h-4 mr-2 inline-flex items-center justify-center text-white rounded-full flex-shrink-0">
+                                <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" class="w-6 h-6 text-orange-500" viewBox="0 0 24 24">
+                                    <path d="M20 6L9 17l-5-5"></path>
+                                </svg>
+                            </span>Tumeric plaid portland
+                        </p>
+                        <p class="flex items-center text-white mb-2 text-shadow">
+                            <span class="w-4 h-4 mr-2 inline-flex items-center justify-center text-white rounded-full flex-shrink-0">
+                                <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" class="w-6 h-6 text-orange-500" viewBox="0 0 24 24">
+                                    <path d="M20 6L9 17l-5-5"></path>
+                                </svg>
+                            </span>Hexagon neutra unicorn
+                        </p>
+                        <p class="flex items-center text-white mb-2 text-shadow">
+                            <span class="w-4 h-4 mr-2 inline-flex items-center justify-center text-white rounded-full flex-shrink-0">
+                                <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" class="w-6 h-6 text-orange-500" viewBox="0 0 24 24">
+                                    <path d="M20 6L9 17l-5-5"></path>
+                                </svg>
+                            </span>Vexillologist pitchfork
+                        </p>
+                        <p class="flex items-center text-white mb-6 text-shadow">
+                            <span class="w-4 h-4 mr-2 inline-flex items-center justify-center text-white rounded-full flex-shrink-0">
+                                <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" class="w-6 h-6 text-orange-500" viewBox="0 0 24 24">
+                                    <path d="M20 6L9 17l-5-5"></path>
+                                </svg>
+                            </span>Mixtape chillwave tumeric
+                        </p>
+                        <button class="flex items-center mt-auto text-white border-1 border-orange-500 py-2 px-28 w-full focus:outline-none hover:bg-orange-500 rounded-[24px] transition-all duration-300 shadow-orange hover:shadow-orange-lg">Contact Salen
+                            <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="w-4 h-4 ml-auto" viewBox="0 0 24 24">
+                                <path d="M5 12h14M12 5l7 7-7 7"></path>
+                            </svg>
+                        </button>
+                        <p class="text-xs text-gray-500 mt-3">Literally you probably haven't heard of them jean shorts.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- testimonial -->
+    <section class="text-gray-600 body-font" id="testimonial">
+        <div class="container px-5 py-24 mx-auto">
+            <div class="flex flex-col text-center mb-20">
+                <h1 class="sm:text-4xl text-3xl font-extrabold title-font mb-2 text-white text-shadow-lg animate-fadeInUp">
+                    Trusted by <span class="text-orange-500">Innovative</span> Company
+                </h1>
+                <p class="lg:w-2/3 mx-auto leading-relaxed text-base text-gray-300 mb-20 animate-fadeInUp text-shadow">Choose the plan that fits your business needs. No hidden fees, no surprises.</p>
+                <div class="flex flex-wrap -m-4">
+                    <div class="lg:w-1/3 lg:mb-0 mb-6 p-4 rounded-[24px] bg-gray-700/10 shadow-custom-lg transition-all duration-300 hover:shadow-orange-lg hover:scale-105 animate-fadeInLeft">
+                        <div class="flex flex-wrap mb-6 ml-5 mt-5">
+                            <svg class="w-6 h-5 text-orange-500 dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z"/>
+                            </svg>
+                            <svg class="w-6 h-5 text-orange-500 dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z"/>
+                            </svg>
+                            <svg class="w-6 h-5 text-orange-500 dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z"/>
+                            </svg>
+                            <svg class="w-6 h-5 text-orange-500 dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z"/>
+                            </svg>
+                            <svg class="w-6 h-5 text-orange-500 dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z"/>
+                            </svg>
+                            <svg class="w-6 h-5 text-orange-500 dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z"/>
+                            </svg>
+                        </div>
+                        <div class="h-full text-center">
+                            <p class="leading-relaxed text-white"> "Implementing Sassland has been a game-changer for our team. The intuitive interface and powerful features have significantly improved our productivity and collaboration."</p>
+                            <div class="flex items-center justify-center mt-5">
+                                <img alt="testimonial" class="w-20 h-20 object-cover object-center rounded-full inline-block border-2 border-gray-200 bg-gray-100 shadow-custom transition-all duration-300 hover:scale-110" src="./images/photo-1534528741775-53994a69daeb.jpg">
+                                <h2 class="text-white font-medium title-font tracking-wider text-sm m-3">Sarah Johnson <br>
+                                    <span class="flex-col text-gray-400">Senior Product Designer</span>
+                                </h2>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="lg:w-1/3 lg:mb-0 mb-6 p-4 rounded-[24px] bg-gray-700/10 shadow-custom-lg transition-all duration-300 hover:shadow-orange-lg hover:scale-105 animate-fadeInUp">
+                        <div class="h-full text-center">
+                            <div class="flex flex-wrap mb-6 ml-5 mt-5">
+                                <svg class="w-6 h-5 text-orange-500 dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z"/>
+                                </svg>
+                                <svg class="w-6 h-5 text-orange-500 dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z"/>
+                                </svg>
+                                <svg class="w-6 h-5 text-orange-500 dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z"/>
+                                </svg>
+                                <svg class="w-6 h-5 text-orange-500 dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z"/>
+                                </svg>
+                                <svg class="w-6 h-5 text-orange-500 dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z"/>
+                                </svg>
+                                <svg class="w-6 h-5 text-orange-500 dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z"/>
+                                </svg>
+                            </div>
+                            <p class="leading-relaxed text-white">Edison bulb retro cloud bread echo park, helvetica stumptown taiyaki taxidermy 90's cronut +1 kinfolk. Single-origin coffee ennui shaman taiyaki vape DIY tote bag drinking vinegar cronut adaptogen squid fanny pack vaporware.</p>
+                            <div class="flex mt-5 justify-center items-center">
+                                <img alt="testimonial" class="w-20 h-20 mb-8 object-cover object-center rounded-full inline-block border-2 border-gray-200 bg-gray-100 shadow-custom transition-all duration-300 hover:scale-110" src="./images/photo-1506794778202-cad84cf45f1d.jpg">
+                                <h2 class="text-white font-medium title-font tracking-wider text-sm ms-5">ALPER KAMU <br>
+                                    <span class="flex-col text-gray-500">UI Developer</span>
+                                </h2>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- 3rd -->
+                    <div class="lg:w-1/3 lg:mb-0 mb-6 p-4 rounded-[24px] bg-gray-700/10 shadow-custom-lg transition-all duration-300 hover:shadow-orange-lg hover:scale-105 animate-fadeInRight">
+                        <div class="h-full text-center">
+                            <div class="flex flex-wrap mb-6 ml-5 mt-5">
+                                <svg class="w-6 h-5 text-orange-500 dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z"/>
+                                </svg>
+                                <svg class="w-6 h-5 text-orange-500 dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z"/>
+                                </svg>
+                                <svg class="w-6 h-5 text-orange-500 dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z"/>
+                                </svg>
+                                <svg class="w-6 h-5 text-orange-500 dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z"/>
+                                </svg>
+                                <svg class="w-6 h-5 text-orange-500 dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z"/>
+                                </svg>
+                                <svg class="w-6 h-5 text-orange-500 dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z"/>
+                                </svg>
+                            </div>
+                            <p class="leading-relaxed text-white">We've tried several SaaS platforms before, but Sassland offers the perfect balance of functionality and ease of use. It's become an essential part of our daily operations.</p>
+                            <div class="flex mt-5 justify-center items-center">
+                                <img alt="testimonial" class="w-20 h-20 mb-8 object-cover object-center rounded-full inline-block border-2 border-gray-200 bg-gray-100 shadow-custom transition-all duration-300 hover:scale-110" src="./images/photo-1507003211169-0a1dd7228f2d.jpg">
+                                <h2 class="text-white font-medium title-font tracking-wider text-sm ms-5">ALPER KAMU <br>
+                                    <span class="flex-col text-gray-500">UI Developer</span>
+                                </h2>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2nd last -->
+    <section class="text-gray-600 body-font">
+        <div class="container mx-auto flex p-10 py-8 md:flex-row flex-col items-center bg-[#4a331e] border-1 rounded-[32px] shadow-custom-lg animate-fadeInUp">
+            <div class="lg:flex-grow md:w-1/2 lg:pr-24 md:pr-16 flex flex-col md:items-start md:text-left mb-16 md:mb-0 items-center text-center">
+                <h1 class="title-font sm:text-4xl text-3xl mb-4 font-medium text-white m-5 text-shadow">Ready to Transform your bussiness</h1>
+                <p class="mb-8 leading-relaxed text-white m-5 text-shadow">Join thousands of companies that are already streamlining their operations and growing their business with Sassland. Start your free trial today.</p>
+                <div class="flex justify-center m-5">
+                    <button class="inline-flex text-white bg-orange-500 border-0 py-2 px-6 focus:outline-none hover:bg-yellow-600 rounded-[24px] text-lg transition-all duration-300 shadow-orange hover:shadow-orange-lg hover:scale-105">Start Free trial</button>
+                    <button class="ml-4 inline-flex text-white bg-black border-0 py-2 px-6 focus:outline-none hover:bg-gray-200 hover:text-orange-500 rounded-[24px] text-lg transition-all duration-300 shadow-orange hover:shadow-orange-lg hover:scale-105">Schedule Demo</button>
+                </div>
+            </div>
+            <div class="lg:max-w-lg lg:w-full md:w-1/2 w-5/6 animate-fadeInRight">
+                <img class="object-cover object-center rounded w-100 h-100 shadow-custom transition-all duration-500 hover:shadow-orange-lg hover:scale-105" alt="hero" src="./images/photo-1606857521015-7f9fcf423740.jpg">
+            </div>
+        </div>
+    </section>
+
+    <!-- footer -->
+    <footer class="text-gray-300 body-font bg-black shadow-custom-lg">
+        <div class="container px-5 py-20 mx-auto flex md:items-start lg:items-start md:flex-row md:flex-nowrap flex-wrap flex-col">
+            <!-- Brand -->
+            <div class="w-64 flex-shrink-0 md:mx-0 mx-auto text-center md:text-left animate-fadeInLeft">
+                <a class="flex title-font font-medium items-center md:justify-start justify-center text-white">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="w-10 h-10 text-black p-2 bg-orange-500 rounded-full animate-pulse-slow shadow-orange" viewBox="0 0 24 24">
+                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
+                    </svg>
+                    <span class="ml-3 text-xl text-orange-500 text-shadow">Sassland</span>
+                </a>
+                <p class="mt-2 text-sm text-gray-400 text-shadow">
+                    Building modern digital experiences with speed, creativity, 
+                    and clean code. Let's create something amazing.
+                </p>
+            </div>
+
+            <!-- Links -->
+            <div class="flex-grow flex flex-wrap md:pl-20 -mb-10 mt-10 md:text-left text-center animate-fadeInUp">
+                <!-- Company -->
+                <div class="lg:w-1/4 md:w-1/2 w-full px-4">
+                    <h2 class="title-font font-medium text-white tracking-widest text-sm mb-3 text-shadow">COMPANY</h2>
+                    <nav class="list-none mb-10">
+                        <li><a class="text-gray-400 hover:text-orange-500 transition-all duration-300">About Us</a></li>
+                        <li><a class="text-gray-400 hover:text-orange-500 transition-all duration-300">Careers</a></li>
+                        <li><a class="text-gray-400 hover:text-orange-500 transition-all duration-300">Our Team</a></li>
+                        <li><a class="text-gray-400 hover:text-orange-500 transition-all duration-300">Contact</a></li>
+                    </nav>
+                </div>
+
+                <!-- Services -->
+                <div class="lg:w-1/4 md:w-1/2 w-full px-4">
+                    <h2 class="title-font font-medium text-white tracking-widest text-sm mb-3 text-shadow">SERVICES</h2>
+                    <nav class="list-none mb-10">
+                        <li><a class="text-gray-400 hover:text-orange-500 transition-all duration-300">Web Development</a></li>
+                        <li><a class="text-gray-400 hover:text-orange-500 transition-all duration-300">UI/UX Design</a></li>
+                        <li><a class="text-gray-400 hover:text-orange-500 transition-all duration-300">SaaS Solutions</a></li>
+                        <li><a class="text-gray-400 hover:text-orange-500 transition-all duration-300">Branding</a></li>
+                    </nav>
+                </div>
+
+                <!-- Resources -->
+                <div class="lg:w-1/4 md:w-1/2 w-full px-4">
+                    <h2 class="title-font font-medium text-white tracking-widest text-sm mb-3 text-shadow">RESOURCES</h2>
+                    <nav class="list-none mb-10">
+                        <li><a class="text-gray-400 hover:text-orange-500 transition-all duration-300">Blog</a></li>
+                        <li><a class="text-gray-400 hover:text-orange-500 transition-all duration-300">Case Studies</a></li>
+                        <li><a class="text-gray-400 hover:text-orange-500 transition-all duration-300">Guides</a></li>
+                        <li><a class="text-gray-400 hover:text-orange-500 transition-all duration-300">FAQs</a></li>
+                    </nav>
+                </div>
+
+                <!-- Support -->
+                <div class="lg:w-1/4 md:w-1/2 w-full px-4">
+                    <h2 class="title-font font-medium text-white tracking-widest text-sm mb-3 text-shadow">SUPPORT</h2>
+                    <nav class="list-none mb-10">
+                        <li><a class="text-gray-400 hover:text-orange-500 transition-all duration-300">Help Center</a></li>
+                        <li><a class="text-gray-400 hover:text-orange-500 transition-all duration-300">Privacy Policy</a></li>
+                        <li><a class="text-gray-400 hover:text-orange-500 transition-all duration-300">Terms & Conditions</a></li>
+                        <li><a class="text-gray-400 hover:text-orange-500 transition-all duration-300">Report Issue</a></li>
+                    </nav>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Bar -->
+        <div class="bg-black border-t border-gray-800">
+            <div class="container mx-auto py-4 px-5 flex flex-wrap flex-col sm:flex-row animate-fadeInUp">
+                <p class="text-gray-400 text-sm text-center sm:text-left text-shadow">
+                    © 2024 Hyperlane — All rights reserved.
+                </p>
+                <span class="inline-flex sm:ml-auto sm:mt-0 mt-2 justify-center sm:justify-start">
+                    <a class="text-gray-400 hover:text-orange-500 transition-all duration-300">
+                        <svg fill="currentColor" class="w-5 h-5" viewBox="0 0 24 24">
+                            <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"></path>
+                        </svg>
+                    </a>
+                    <a class="ml-3 text-gray-400 hover:text-orange-500 transition-all duration-300">
+                        <svg fill="currentColor" class="w-5 h-5" viewBox="0 0 24 24">
+                            <path d="M23 3a10.9 10.9 0 01-3.14 1.53..."></path>
+                        </svg>
+                    </a>
+                    <a class="ml-3 text-gray-400 hover:text-orange-500 transition-all duration-300">
+                        <svg fill="none" stroke="currentColor" class="w-5 h-5" viewBox="0 0 24 24">
+                            <rect width="20" height="20" x="2" y="2" rx="5"></rect>
+                            <path d="M16 11.37A4 4 0 1112.63 8"></path>
+                        </svg>
+                    </a>
+                    <a class="ml-3 text-gray-400 hover:text-orange-500 transition-all duration-300">
+                        <svg fill="currentColor" stroke="currentColor" class="w-5 h-5" viewBox="0 0 24 24">
+                            <path stroke="none" d="M16 8a6 6 0 016 6v7h-4..."></path>
+                            <circle cx="4" cy="4" r="2" stroke="none"></circle>
+                        </svg>
+                    </a>
+                </span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple scroll animation for elements
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add scroll event listener for navbar
+            window.addEventListener('scroll', function() {
+                const navbar = document.getElementById('navbar');
+                if (window.scrollY > 50) {
+                    navbar.classList.add('shadow-dark');
+                } else {
+                    navbar.classList.remove('shadow-dark');
+                }
+            });
+
+            // Add intersection observer for scroll animations
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate-fadeInUp');
+                    }
+                });
+            }, observerOptions);
+
+            // Observe all sections
+            document.querySelectorAll('section').forEach(section => {
+                observer.observe(section);
+            });
+        });
+    </script>
+</body>
+</html>
